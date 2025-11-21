@@ -1,0 +1,143 @@
+{% extends 'drive_app/base.html' %}
+{% block content %}
+
+<div class="container mt-4">
+
+    <!-- Folder Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">
+            📁 {{ folder.name }}
+        </h2>
+
+        <div class="d-flex gap-2">
+            <a href="{% url 'drive_app:rename_folder' folder.id %}" class="btn btn-warning">
+                ✏ Rename
+            </a>
+
+            <form action="{% url 'drive_app:delete_folder' folder.id %}" method="post">
+                {% csrf_token %}
+                <button class="btn btn-danger"
+                        onclick="return confirm('Delete this folder and all its contents?')">
+                    🗑 Delete
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Upload Button -->
+    <a href="{% url 'drive_app:upload' %}?folder={{ folder.id }}" 
+       class="btn btn-primary mb-4">
+        + Upload to this folder
+    </a>
+
+    <!-- Create Subfolder -->
+    <a href="{% url 'drive_app:create_subfolder' folder.id %}" 
+       class="btn btn-success mb-3">
+        ➕ Create Subfolder
+    </a>
+
+    <!-- Subfolders Section -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-light">
+            <h5 class="mb-0">📂 Subfolders</h5>
+        </div>
+
+        <ul class="list-group list-group-flush">
+
+            {% if subfolders %}
+                {% for f in subfolders %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+
+                        <!-- Subfolder name -->
+                        <a href="{% url 'drive_app:folder_view' f.id %}"
+                           class="fw-bold text-decoration-none">
+                            📁 {{ f.name }}
+                        </a>
+
+                        <div class="d-flex gap-2">
+                            <a href="{% url 'drive_app:rename_folder' f.id %}" 
+                               class="btn btn-sm btn-warning">
+                                ✏ Rename
+                            </a>
+
+                            <form action="{% url 'drive_app:delete_folder' f.id %}" 
+                                  method="post"
+                                  onsubmit="return confirm('Delete this subfolder?')">
+                                {% csrf_token %}
+                                <button class="btn btn-sm btn-danger">
+                                    🗑 Delete
+                                </button>
+                            </form>
+                        </div>
+
+                    </li>
+                {% endfor %}
+            {% else %}
+                <li class="list-group-item">No subfolders</li>
+            {% endif %}
+
+        </ul>
+    </div>
+
+    <!-- Files Section -->
+    <!-- Files Section -->
+<div class="card shadow-sm">
+    <div class="card-header bg-light">
+        <h5 class="mb-0">📄 Files</h5>
+    </div>
+
+    <div class="list-group list-group-flush">
+
+        {% for f in files %}
+            <div class="list-group-item">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <!-- File Details -->
+                    <div>
+                        <a href="{% url 'drive_app:preview' f.id %}" 
+                           class="fw-semibold text-decoration-none fs-6">
+                            📄 {{ f.name }}
+                        </a>
+                        <br>
+                        <small class="text-muted">
+                            {{ f.size|floatformat:2 }} KB • {{ f.uploaded_at|date:"M d, Y H:i" }}
+                        </small>
+                    </div>
+
+                    <!-- File Action Buttons -->
+                    <div class="d-flex gap-2">
+
+                        <a href="{% url 'drive_app:download' f.id %}" 
+                           class="btn btn-sm btn-outline-primary">
+                            ⬇ Download
+                        </a>
+
+                        <a href="{% url 'drive_app:rename_file' f.id %}" 
+                           class="btn btn-sm btn-warning">
+                            ✏ Rename
+                        </a>
+
+                        <form action="{% url 'drive_app:delete_file' f.id %}" 
+                              method="post"
+                              onsubmit="return confirm('Delete this file?')">
+                            {% csrf_token %}
+                            <button class="btn btn-sm btn-danger">
+                                🗑 Delete
+                            </button>
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        {% empty %}
+            <div class="list-group-item">No files in this folder.</div>
+        {% endfor %}
+    </div>
+</div>
+
+
+{% endblock %}

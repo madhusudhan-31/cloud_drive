@@ -1,0 +1,15 @@
+{% extends 'drive_app/base.html' %}
+{% block content %}
+
+<div class="container mt-4">
+    <h3>Rename Folder</h3>
+
+    <form method="post">
+        {% csrf_token %}
+        <input type="text" name="name" class="form-control" value="{{ folder.name }}" required>
+        <button class="btn btn-primary mt-3">Save</button>
+        <a href="{% url 'drive_app:folder_view' folder.id %}" class="btn btn-secondary mt-3">Cancel</a>
+    </form>
+</div>
+
+{% endblock %}

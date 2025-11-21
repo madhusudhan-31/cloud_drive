@@ -1,0 +1,10 @@
+{% extends 'drive_app/base.html' %}
+{% block content %}
+<h4>Confirm Delete</h4>
+<p>Are you sure you want to delete: <strong>{{ object.name }}</strong>?</p>
+<form method="post">
+  {% csrf_token %}
+  <button class="btn btn-danger" type="submit">Yes — Delete</button>
+  <a class="btn btn-secondary" href="{% url 'drive_app:dashboard' %}">Cancel</a>
+</form>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends 'drive_app/base.html' %}
+{% block content %}
+
+<div class="container mt-4">
+
+    <h3 class="mb-3">{{ file.file.name|cut:"user_files/" }}</h3>
+
+    <!-- File Preview -->
+    <div class="border p-3 rounded">
+
+        {% with file.file.name|lower as fname %}
+        
+            {% if ".png" in fname or ".jpg" in fname or ".jpeg" in fname or ".gif" in fname %}
+                
+                <img src="{{ file.file.url }}" class="img-fluid" alt="{{ file.file.name }}">
+
+            {% elif ".pdf" in fname %}
+
+                <embed src="{{ file.file.url }}" width="100%" height="600px" type="application/pdf">
+
+            {% else %}
+
+                <p class="text-muted">Preview not available for this file type.</p>
+
+            {% endif %}
+
+        {% endwith %}
+
+    </div>
+
+
+    <!-- Buttons -->
+    <div class="mt-4 d-flex gap-2">
+
+        <a href="{% url 'drive_app:download' file.id %}" class="btn btn-primary">Download</a>
+
+        <a href="{% url 'drive_app:rename_file' file.id %}" class="btn btn-warning">Rename</a>
+
+        <form action="{% url 'drive_app:delete_file' file.id %}" method="post">
+            {% csrf_token %}
+            <button class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this file?')">
+                Delete
+            </button>
+        </form>
+
+        {% if file.folder %}
+            <a href="{% url 'drive_app:folder_view' file.folder.id %}" class="btn btn-secondary">Back</a>
+        {% else %}
+            <a href="{% url 'drive_app:dashboard' %}" class="btn btn-secondary">Back</a>
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

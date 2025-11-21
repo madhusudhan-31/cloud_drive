@@ -1,0 +1,9 @@
+{% extends 'drive_app/base.html' %}
+{% block content %}
+<h3>Upload File</h3>
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button class="btn btn-primary" type="submit">Upload</button>
+</form>
+{% endblock %}
